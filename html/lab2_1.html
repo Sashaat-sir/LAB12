@@ -1,0 +1,88 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Використання оператора IF та вибір мови</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                font-size: 18px;
+                padding: 30px;
+                line-height: 1.6;
+                text-align: center;
+            }
+        </style>
+	</head>	
+	<body>
+		<script> 
+			"use strict";
+
+            // --- ЧАСТИНА 1: Вік користувача ---
+			document.write("<p><strong>Перевірка віку</strong></p>");
+			
+            let inputAge = prompt("Будь ласка, введіть ваш вік:", "18");
+            let age = parseInt(inputAge); 
+
+			if (age < 18) {
+				document.write("Ви занадто молоді для перегляду цього сайту (Вам менше 18)<br>");
+            } else {
+                document.write("Ласкаво просимо на сайт! (Вам 18 або більше)<br>");
+            }
+
+            document.write("<br><br>");
+
+            // --- ЧАСТИНА 2: Настрій (Змінено) ---
+			document.write("<p><strong>Перевірка настрою</strong></p>");
+			
+            // Запитуємо настрій
+            let s = prompt("Який у вас настрій? (добре/погано)", "добре");
+            
+            // Обробка пустих значень та регістру
+            if (s === null) s = "";
+            s = s.toLowerCase();
+
+            document.write("Ваша відповідь: <strong>" + s + "</strong><br>");
+
+			if (s == "добре") {
+				document.write("Я в хорошому настрої!<br>");
+			} else { 
+                if (s == "погано") { 
+                    document.write("He впадайте у відчай!<br>");
+			    } else {
+				    document.write("Настрій невизначено<br>");
+			    }
+            }
+
+            document.write("<br><br>");
+
+            // --- ЧАСТИНА 3: Визначення мови ---
+            document.write("<p><strong>Визначення мови</strong></p>");
+
+            let lang = prompt("Введіть код мови (ua, en, pl, de):", "ua");
+            
+            if (lang === null) lang = ""; 
+            lang = lang.toLowerCase();
+
+            document.write("Ви ввели код: <strong>" + lang + "</strong><br>");
+            document.write("Результат: ");
+
+            if (lang == "ua") {
+                document.write("<strong>Українська</strong>");
+            } else if (lang == "en") {
+                document.write("<strong>Англійська</strong>");
+            } else if (lang == "pl") {
+                document.write("<strong>Польська</strong>");
+            } else if (lang == "de") {
+                document.write("<strong>Німецька</strong>");
+            } else {
+                document.write("<span style='color: red;'>Мову невизначено</span>");
+            }
+
+		</script>
+
+        <br><br>
+        <p>
+            <a href="../index.html" style="color: blue; text-decoration: underline;">← Повернутися на головну</a>
+        </p>
+	</body>
+</html>

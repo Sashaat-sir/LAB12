@@ -1,0 +1,72 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Використання оператора циклу</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                font-size: 18px;
+                padding: 30px;
+                line-height: 1.6;
+                text-align: center;
+            }
+        </style>
+    </head> 
+    <body>
+        <script> 
+            "use strict";
+            let x = parseInt(prompt("Введіть число x", "2")); 
+            let y = parseInt(prompt("Введіть скільки раз додати до себе y", "3")); 
+
+            document.write("<p>Використання оператора циклу <b>FOR</b></p>");           
+            let z = x; 
+
+            for (let i = 2; i <= Math.abs(y); i++) {
+                z = z + x; 
+            }
+            z = y > 0 ? z : 1/z; 
+            
+            if (y === 0) z = 1;
+
+            document.write("Число ", x, " додано ", y ," раз " , " дорівнює ", z, "<br><br>");
+
+            document.write("<p>Використання оператора циклу <b>WHILE</b></p>");
+            let z1 = x; 
+            let i = 2;
+            
+            while (i <= Math.abs(y)) { 
+                z1 = z1 + x;
+                i++;
+            }
+            z1 = y > 0 ? z1 : 1/z1;
+            if (y === 0) z1 = 1;
+
+            document.write("Число ", x, " додано ", y ," раз ", " дорівнює ", z1, "<br><br>");
+
+            document.write("<p>Використання оператора циклу <b>DO WHILE</b></p>");
+            let z2 = x; 
+            i = 2;
+            
+            if (y !== 0) { 
+                do {
+                    z2 = z2 + x; 
+                    i++;
+                } 
+                while (i <= Math.abs(y));
+            } else {
+                z2 = 1; 
+            }
+
+            z2 = y > 0 ? z2 : 1/z2;
+            if (y === 0) z2 = 1;
+
+            document.write("Число ", x, " додано ", y ," раз " , " дорівнює ", z2);
+        </script>
+
+        <br><br>
+        <p>
+            <a href="../index.html" style="color: blue; text-decoration: underline;">← Повернутися на головну</a>
+        </p>
+    </body>
+</html>

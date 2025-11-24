@@ -1,0 +1,80 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Використання оператора SWITCH</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                font-size: 18px;
+                padding: 30px;
+                line-height: 1.6;
+                text-align: center;
+            }
+        </style>
+	</head>	
+	<body>
+		<script> 
+			"use strict";
+            
+            // Запитуємо користувача
+            let robotCheck = prompt("Ви робот? (напишіть: так / ні)", "ні");
+            
+            // Захист від пустих значень
+            if (robotCheck === null) robotCheck = "";
+            robotCheck = robotCheck.toLowerCase(); // перетворюємо в малі літери
+
+            // --- ВИКОРИСТАННЯ SWITCH ДЛЯ ПЕРЕВІРКИ РОБОТА ---
+            switch (robotCheck) {
+                
+                case "так":
+                    document.write("<strong>Ну це погано</strong>");
+                    break;
+
+                case "ні":
+                    // Якщо "ні" — запускаємо логіку з віком
+                    let age = parseInt(prompt("Введіть ваш вік")); 
+                    
+                    if (isNaN(age)) {
+                        document.write("Ви не ввели число!");
+                    } else {
+                        let b = age % 10;
+                        let s; 
+                        
+                        // Внутрішній switch для закінчення слів
+                        switch (b) { 
+                            case 1: s = "рік"; break;
+                            case 2:
+                            case 3:
+                            case 4: s = "роки"; break; 
+                            default: s = "років";
+                        }
+                        
+                        if (age > 10 && age < 20) 
+                            s = "років"; 
+
+                        document.write("Вам - ", age, " ", s);
+
+                        if (age < 18) {
+                            document.write("<br><strong>малувато</strong>");
+                        }
+                        if (age > 60) {
+                            document.write("<br><strong>немало</strong>");
+                        }
+                    }
+                    break;
+
+                default:
+                    // Якщо ввели щось інше
+                    document.write("Я не зрозумів відповідь. Будь ласка, напишіть 'так' або 'ні'.");
+                    break;
+            }
+
+		</script>
+
+        <br><br>
+        <p>
+            <a href="../index.html" style="color: blue; text-decoration: underline;">← Повернутися на головну</a>
+        </p>
+	</body>
+</html>

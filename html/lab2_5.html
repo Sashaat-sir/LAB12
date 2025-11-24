@@ -1,0 +1,43 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Використання оператора FOR IN</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                font-size: 18px;
+                padding: 30px;
+                line-height: 1.6;
+                text-align: center;
+            }
+        </style>
+	</head>	
+	<body>
+		<script> 
+			"use strict";		
+			
+            document.write("<p><strong>Демонстрація циклу FOR...IN</strong></p>");
+            document.write("<p>Перебір властивостей об'єкта 'Студент'</p><br>");
+
+            let student = {
+                "Прізвище": "Гребінь",
+                "Ім'я": "Студент",
+                "Група": "ПП-25",
+                "Факультет": "ІКНІ",
+                "Курс": 2,
+                "Предмет": "Веб-дизайн"
+            };
+
+			for (let key in student) {	
+                document.write("<b>" + key + ":</b> " + student[key] + "<br>");
+			}
+
+		</script>
+
+        <br><br>
+        <p>
+            <a href="../index.html" style="color: blue; text-decoration: underline;">← Повернутися на головну</a>
+        </p>
+	</body>
+</html>

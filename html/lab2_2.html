@@ -1,0 +1,56 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Знаходження найбільших чисел</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                font-size: 18px;
+                padding: 30px;
+                line-height: 1.6;
+                text-align: center;
+            }
+        </style>
+	</head>	
+	<body>
+		<script>
+			"use strict";
+			
+			document.write("<p><strong>Пошук двох найбільших чисел із чотирьох</strong></p>");
+
+            // Введення 4 чисел
+            let a = parseFloat(prompt("Введіть перше число:", "0"));
+            let b = parseFloat(prompt("Введіть друге число:", "0"));
+            let c = parseFloat(prompt("Введіть третє число:", "0"));
+            let d = parseFloat(prompt("Введіть четверте число:", "0"));
+
+            document.write("Ви ввели числа: " + a + ", " + b + ", " + c + ", " + d + "<br><br>");
+
+            // Перевірка на коректність (чи введено числа)
+            if (isNaN(a) || isNaN(b) || isNaN(c) || isNaN(d)) {
+                document.write("<span style='color:red'>Помилка: Будь ласка, введіть коректні числові значення.</span>");
+            } else {
+                // Найпростіший спосіб знайти 2 найбільших - використати масив і сортування
+                let numbers = [a, b, c, d];
+                
+                // Сортуємо від найбільшого до найменшого
+                numbers.sort(function(x, y) {
+                    return y - x;
+                });
+
+                let max1 = numbers[0]; // Найбільше
+                let max2 = numbers[1]; // Друге за величиною
+
+                document.write("<strong>Найбільше число:</strong> " + max1 + "<br>");
+                document.write("<strong>Друге за величиною:</strong> " + max2);
+            }
+
+		</script>
+        
+        <br><br>
+        <p>
+            <a href="../index.html" style="color: blue; text-decoration: underline;">← Повернутися на головну</a>
+        </p>
+	</body>
+</html>

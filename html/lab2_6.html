@@ -1,0 +1,76 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Гра з використанням WHILE</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                font-size: 18px;
+                padding: 30px;
+                line-height: 1.6;
+                text-align: center;
+            }
+        </style>
+	</head>	
+	<body>
+		<script> "use strict";
+            
+            // Гра "Математичний марафон"
+            // Цикл працює, поки користувач дає правильні відповіді
+            
+            let count = 0; // Лічильник правильних відповідей
+            let isPlaying = true; // Прапорець для циклу while
+
+            let start = confirm("Зіграємо в математичний марафон?\nПравила прості: відповідайте правильно на приклади з таблички множення.\nОдна помилка гра закінчується!");
+
+            if (start) {
+                while (isPlaying) {
+                    // Генеруємо два випадкових числа від 2 до 9
+                    let num1 = Math.floor(Math.random() * 8) + 2; 
+                    let num2 = Math.floor(Math.random() * 8) + 2;
+                    let correctAnswer = num1 * num2;
+
+                    // Запитуємо користувача
+                    let userAnswer = prompt("Скільки буде " + num1 + " * " + num2 + "?\n(Ваш поточний рахунок: " + count + ")");
+
+                    // Якщо натиснули "Скасувати"
+                    if (userAnswer === null) {
+                        alert("Гру перервано користувачем.");
+                        isPlaying = false;
+                        break;
+                    }
+
+                    // Перевірка відповіді
+                    if (parseInt(userAnswer) == correctAnswer) {
+                        count++;
+                        alert("Правильно! +1 бал.");
+                        // Цикл продовжується, бо isPlaying все ще true
+                    } else {
+                        alert("Неправильно! Правильна відповідь була: " + correctAnswer + ".\nГру закінчено.");
+                        isPlaying = false; // Зупиняємо цикл
+                    }
+                }
+                
+                // Вивід результату після закінчення циклу
+                document.write("<h1>Гру закінчено!</h1>");
+                document.write("<p>Ваш фінальний рахунок: <strong>" + count + "</strong> правильних відповідей.</p>");
+                
+                if (count > 5) {
+                    document.write("<p>Чудовий результат!</p>");
+                } else {
+                    document.write("<p>Треба ще повчити табличку множення :)</p>");
+                }
+
+            } else {
+                document.write("Шкода. Заходьте, коли будете готові потренувати мозок!");
+            }
+
+		</script>
+
+        <br><br>
+        <p>
+            <a href="../index.html" style="color: blue; text-decoration: underline;">← Повернутися на головну</a>
+        </p>
+	</body>
+</html>
